@@ -478,7 +478,7 @@
       <label for="docConsulta">DOCUMENTO DE IDENTIDAD</label>
       <span class="hint">Si su documento inicia por 0 (cero), digítelo completo. El sistema conservará los ceros iniciales.</span>
       <div class="doc-search-row">
-        <input type="text" id="docConsulta" inputmode="numeric" placeholder="Ej: 0012345678" autocomplete="off">
+       <input type="text" id="docConsulta" placeholder="Ej: 0012345678 o Y1234" autocomplete="off">
         <button type="button" class="btn btn-cyan" id="btnValidarDoc">VALIDAR DOCUMENTO</button>
         <button type="button" class="btn btn-yellow" id="btnNuevaConsulta">NUEVA CONSULTA</button>
       </div>
@@ -932,8 +932,8 @@
   document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btnValidarDoc').addEventListener('click', onValidarDocumento);
     document.getElementById('btnNuevaConsulta').addEventListener('click', onNuevaConsulta);
-    document.getElementById('docConsulta').addEventListener('input', function() {
-      this.value = this.value.replace(/[^0-9]/g, '');
+  document.getElementById('docConsulta').addEventListener('input', function() {
+      this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     });
     document.getElementById('docConsulta').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
