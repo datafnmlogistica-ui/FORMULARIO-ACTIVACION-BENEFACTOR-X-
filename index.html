@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Registro Seguro</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 520px;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .logo-container {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo-container img {
+      max-width: 180px;
+      max-height: 80px;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      text-align: center;
+      margin: 0 0 8px 0;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .security-banner {
+      background-color: #f0f4f8;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #334155;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    input[readonly] {
+      background-color: #f3f4f6;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 8px;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .alert {
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-top: 16px;
+      line-height: 1.45;
+    }
+
+    .alert-warning {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fde68a;
+    }
+
+    .alert-success {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert-error {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #fecaca;
+    }
+
+    .loader {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ESPACIO PARA TU LOGO: Cambia 'logo.png' por el nombre o ruta de tu imagen en GitHub -->
+  <div class="logo-container">
+    <img src="logo.png" alt="Logo Institucional" onerror="this.style.display='none'">
+  </div>
+
+  <h1>Verificación y Registro</h1>
+  <p class="subtitle">Ingrese su número de documento para validar su estado</p>
+
+  <!-- Mensaje permanente de confidencialidad -->
+  <div class="security-banner">
+    🔒 Tus datos están protegidos bajo estrictos estándares de confidencialidad y cifrado interno. No compartimos tu información con terceros.
+  </div>
+
+  <!-- PASO 1: Validación de Documento -->
+  <div id="step-validate">
+    <div class="form-group">
+      <label for="docCheck">Número de Documento *</label>
+      <input type="text" id="docCheck" placeholder="Ej. 1088123456" autocomplete="off" required>
+    </div>
+    <button type="button" id="btnValidate" onclick="validarDocumento()">Verificar Documento</button>
+  </div>
+
+  <!-- Mensaje si ya se encuentra registrado -->
+  <div id="already-registered" class="alert alert-warning hidden">
+    <strong>Registro existente:</strong> El número de documento ingresado ya cuenta con un registro previo en nuestro sistema. Solo se permite un registro por persona.
+  </div>
+
+  <!-- PASO 2: Formulario Completo (se muestra solo si NO está registrado) -->
+  <form id="registration-form" class="hidden" onsubmit="enviarRegistro(event)">
+    <div class="form-group">
+      <label for="documento">Número de Documento</label>
+      <input type="text" id="documento" name="documento" readonly required>
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">Nombre Completo *</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Nombres y apellidos" required>
+    </div>
+
+    <div class="form-group">
+      <label for="correo">Correo Electrónico *</label>
+      <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+    </div>
+
+    <div class="form-group">
+      <label for="telefono">Teléfono / Celular *</label>
+      <input type="tel" id="telefono" name="telefono" placeholder="300 000 0000" required>
+    </div>
+
+    <div class="form-group">
+      <label for="entidad">Empresa / Entidad / Área</label>
+      <input type="text" id="entidad" name="entidad" placeholder="Opcional">
+    </div>
+
+    <button type="submit" id="btnSubmit">Completar Registro</button>
+  </form>
+
+  <!-- Mensajes de estado o confirmación -->
+  <div id="feedback-message" class="hidden"></div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDhs2Fqm7eYxSPUORlxebgvvA4b8udFbYWo5xVwBHm6DYRoz00CRmh_9ArhRYMbiTvCg/exec";
+
+  async function validarDocumento() {
+    const docInput = document.getElementById("docCheck");
+    const documento = docInput.value.trim();
+    const btn = document.getElementById("btnValidate");
+    const feedback = document.getElementById("feedback-message");
+    const alreadyBox = document.getElementById("already-registered");
+
+    feedback.classList.add("hidden");
+    alreadyBox.classList.add("hidden");
+
+    if (!documento) {
+      mostrarMensaje("Por favor, ingrese un número de documento válido.", "error");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loader"></span>Validando...';
+
+    try {
+      // Consulta GET a Google Apps Script enviando el documento como parámetro
+      const response = await fetch(`${SCRIPT_URL}?action=check&documento=${encodeURIComponent(documento)}`);
+      const data = await response.json();
+
+      if (data.registered === true) {
+        // Ya está registrado: bloquea el formulario y muestra aviso
+        alreadyBox.classList.remove("hidden");
+      } else {
+        // No está registrado: oculta el validador y despliega el formulario completo
+        document.getElementById("step-validate").classList.add("hidden");
+        document.getElementById("documento").value = documento;
+        document.getElementById("registration-form").classList.remove("hidden");
+      }
+    } catch (error) {
+      console.error("Error validando documento:", error);
+      mostrarMensaje("No se pudo conectar con el servidor de validación. Verifique su conexión o intente nuevamente.", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Verificar Documento";
+    }
+  }
+
+  async function enviarRegistro(event) {
+    event.preventDefault();
+
+    const btn = document.getElementById("btnSubmit");
+    const form = document.getElementById("registration-form");
+    const feedback = document.getElementById("feedback-message");
+
+    feedback.classList.add("hidden");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="loader"></span>Guardando registro...';
+
+    const payload = {
+      action: "register",
+      documento: document.getElementById("documento").value.trim(),
+      nombre: document.getElementById("nombre").value.trim(),
+      correo: document.getElementById("correo").value.trim(),
+      telefono: document.getElementById("telefono").value.trim(),
+      entidad: document.getElementById("entidad").value.trim()
+    };
+
+    try {
+      // Envío POST en formato text/plain para evitar bloqueos CORS preflight en Apps Script
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (result.status === "success") {
+        form.classList.add("hidden");
+        mostrarMensaje("✅ ¡Registro completado exitosamente! Sus datos han sido almacenados de forma segura.", "success");
+      } else if (result.status === "duplicate") {
+        form.classList.add("hidden");
+        document.getElementById("already-registered").classList.remove("hidden");
+      } else {
+        mostrarMensaje(result.message || "Ocurrió un error al guardar el registro.", "error");
+      }
+    } catch (error) {
+      console.error("Error al registrar:", error);
+      mostrarMensaje("Error de comunicación al enviar el formulario. Intente nuevamente.", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Completar Registro";
+    }
+  }
+
+  function mostrarMensaje(texto, tipo) {
+    const feedback = document.getElementById("feedback-message");
+    feedback.textContent = texto;
+    feedback.className = `alert alert-${tipo}`;
+    feedback.classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
