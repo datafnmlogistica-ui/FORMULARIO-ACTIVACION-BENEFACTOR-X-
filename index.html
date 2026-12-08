@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FORMULARIO ACTIVACION BENEFACTOR X</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -16,7 +15,9 @@
       --neon-green: #00ff88;
       --text-main: #f4f7ff;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg-dark);
       background-image: 
@@ -32,10 +33,12 @@
       flex-direction: column;
       align-items: center;
     }
+
     .main-wrapper {
       width: 100%;
       max-width: 780px;
     }
+
     .header-box {
       text-align: center;
       margin-bottom: 24px;
@@ -45,18 +48,7 @@
       border-radius: 16px;
       box-shadow: 0 0 22px rgba(0, 229, 255, 0.28);
     }
-    .logo-container {
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .logo-container img {
-      max-width: 210px;
-      max-height: 90px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.45));
-    }
+
     .header-box h1 {
       font-family: 'Orbitron', sans-serif;
       font-size: 2rem;
@@ -65,12 +57,14 @@
       letter-spacing: 1.5px;
       margin-bottom: 8px;
     }
+
     .header-date {
       font-size: 1.35rem;
       font-weight: 700;
       color: var(--neon-yellow);
       text-shadow: 0 0 10px rgba(255, 230, 0, 0.6);
     }
+
     .confidential-banner {
       background: rgba(255, 230, 0, 0.08);
       border: 1.5px solid var(--neon-yellow);
@@ -83,6 +77,7 @@
       margin-bottom: 24px;
       box-shadow: 0 0 14px rgba(255, 230, 0, 0.2);
     }
+
     .card {
       background: var(--card-bg);
       border: 2px solid var(--neon-pink);
@@ -92,10 +87,12 @@
       margin-bottom: 24px;
       animation: fadeIn 0.35s ease;
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
     .card-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 1.55rem;
@@ -108,6 +105,7 @@
       justify-content: space-between;
       align-items: center;
     }
+
     .step-badge {
       background: var(--neon-pink);
       color: #000;
@@ -116,7 +114,9 @@
       padding: 4px 14px;
       border-radius: 20px;
     }
+
     .form-group { margin-bottom: 22px; }
+
     label {
       display: block;
       font-size: 1.2rem;
@@ -125,12 +125,14 @@
       margin-bottom: 8px;
       letter-spacing: 0.5px;
     }
+
     .hint {
       font-size: 0.98rem;
       color: var(--neon-yellow);
       margin-bottom: 6px;
       display: block;
     }
+
     .wallet-warning {
       background: rgba(0, 229, 255, 0.12);
       border-left: 4px solid var(--neon-cyan);
@@ -140,6 +142,7 @@
       color: #ffffff;
       border-radius: 6px;
     }
+
     .client-type-banner {
       background: rgba(0, 255, 136, 0.12);
       border: 2px solid var(--neon-green);
@@ -150,6 +153,7 @@
       font-weight: 700;
       margin-bottom: 20px;
     }
+
     .inline-feedback {
       margin-top: 8px;
       padding: 10px 14px;
@@ -158,6 +162,7 @@
       font-weight: 700;
       display: none;
     }
+
     .feedback-valid {
       display: block;
       background: rgba(0, 255, 136, 0.14);
@@ -165,17 +170,18 @@
       color: var(--neon-green);
       text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
     }
+
     .feedback-invalid {
       display: block;
       background: rgba(255, 0, 127, 0.18);
       border: 1.5px solid var(--neon-pink);
       color: #ff66b2;
     }
+
     input[type="text"],
     input[type="email"],
     input[type="number"],
     input[type="date"],
-    input[type="file"],
     select {
       width: 100%;
       padding: 15px 18px;
@@ -189,31 +195,38 @@
       outline: none;
       transition: all 0.25s ease;
     }
+
     input:focus, select:focus {
       border-color: var(--neon-yellow);
       box-shadow: 0 0 15px rgba(255, 230, 0, 0.45);
     }
+
     input.input-error {
       border-color: var(--neon-pink) !important;
       box-shadow: 0 0 14px rgba(255, 0, 127, 0.5) !important;
     }
+
     input.input-ok {
       border-color: var(--neon-green) !important;
       box-shadow: 0 0 14px rgba(0, 255, 136, 0.4) !important;
     }
+
     input[readonly], input:disabled, select:disabled {
       background-color: #0b0e18;
       border-color: rgba(255, 255, 255, 0.2);
       color: #9ba6c7;
       cursor: not-allowed;
     }
+
     .doc-search-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       align-items: stretch;
     }
+
     .doc-search-row input { flex: 1; min-width: 240px; }
+
     .btn {
       padding: 14px 24px;
       font-family: 'Orbitron', sans-serif;
@@ -226,13 +239,16 @@
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .btn:hover:not(:disabled) { transform: translateY(-2px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .btn-cyan { background: var(--neon-cyan); color: #05070e; box-shadow: 0 0 16px rgba(0, 229, 255, 0.6); }
     .btn-yellow { background: var(--neon-yellow); color: #05070e; box-shadow: 0 0 16px rgba(255, 230, 0, 0.6); }
     .btn-pink { background: var(--neon-pink); color: #ffffff; box-shadow: 0 0 18px rgba(255, 0, 127, 0.7); }
     .btn-outline { background: transparent; color: var(--neon-cyan); border: 2px solid var(--neon-cyan); }
     .btn-danger { background: #ff1744; color: #fff; padding: 8px 14px; font-size: 0.9rem; box-shadow: 0 0 12px rgba(255, 23, 68, 0.6); }
+
     .nav-buttons {
       display: flex;
       justify-content: space-between;
@@ -241,6 +257,7 @@
       margin-top: 28px;
       flex-wrap: wrap;
     }
+
     .status-msg {
       margin-top: 16px;
       padding: 14px 18px;
@@ -249,9 +266,11 @@
       font-weight: 700;
       display: none;
     }
+
     .status-success { display: block; background: rgba(0, 229, 255, 0.15); border: 2px solid var(--neon-cyan); color: var(--neon-cyan); }
     .status-info { display: block; background: rgba(255, 230, 0, 0.15); border: 2px solid var(--neon-yellow); color: var(--neon-yellow); }
     .status-error { display: block; background: rgba(255, 0, 127, 0.18); border: 2px solid var(--neon-pink); color: #ff66b2; }
+
     .radio-group {
       display: flex;
       flex-direction: column;
@@ -261,6 +280,7 @@
       border-radius: 12px;
       border: 1.5px solid rgba(0, 229, 255, 0.35);
     }
+
     .radio-option {
       display: flex;
       align-items: center;
@@ -269,7 +289,9 @@
       cursor: pointer;
       color: #fff;
     }
+
     .radio-option input[type="radio"] { width: 22px; height: 22px; accent-color: var(--neon-pink); }
+
     .voucher-box {
       background: rgba(20, 25, 45, 0.9);
       border: 2px solid var(--neon-yellow);
@@ -278,12 +300,14 @@
       margin-top: 20px;
       box-shadow: 0 0 15px rgba(255, 230, 0, 0.18);
     }
+
     .voucher-box h4 {
       color: var(--neon-yellow);
       font-family: 'Orbitron', sans-serif;
       margin-bottom: 14px;
       font-size: 1.2rem;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -292,18 +316,21 @@
       border-radius: 12px;
       overflow: hidden;
     }
+
     th, td {
       padding: 14px;
       text-align: center;
       border-bottom: 1px solid rgba(0, 229, 255, 0.25);
       font-size: 1.15rem;
     }
+
     th {
       background: rgba(255, 0, 127, 0.25);
       color: var(--neon-yellow);
       font-family: 'Orbitron', sans-serif;
       font-size: 1rem;
     }
+
     .preview-wrapper {
       position: relative;
       width: 145px;
@@ -315,6 +342,7 @@
       background: #000;
       cursor: pointer;
     }
+
     .preview-wrapper img,
     .preview-wrapper iframe {
       width: 100%;
@@ -323,6 +351,7 @@
       border: none;
       pointer-events: none;
     }
+
     .preview-overlay-btn {
       position: absolute;
       inset: 0;
@@ -338,10 +367,13 @@
       opacity: 0;
       transition: opacity 0.2s ease;
     }
+
     .preview-wrapper:hover .preview-overlay-btn {
       opacity: 1;
     }
+
     .hidden { display: none !important; }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -352,6 +384,7 @@
       z-index: 9999;
       padding: 20px;
     }
+
     .modal-box {
       background: var(--card-bg);
       border: 2px solid var(--neon-pink);
@@ -362,7 +395,9 @@
       text-align: center;
       box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
     }
+
     .modal-box h3 { color: var(--neon-pink); font-family: 'Orbitron', sans-serif; margin-bottom: 14px; }
+
     .modal-visor-box {
       background: var(--card-bg);
       border: 2px solid var(--neon-cyan);
@@ -375,6 +410,7 @@
       flex-direction: column;
       box-shadow: 0 0 32px rgba(0, 229, 255, 0.65);
     }
+
     .modal-visor-header {
       display: flex;
       justify-content: space-between;
@@ -383,11 +419,13 @@
       border-bottom: 1px solid rgba(0, 229, 255, 0.35);
       padding-bottom: 10px;
     }
+
     .modal-visor-header h3 {
       color: var(--neon-cyan);
       font-family: 'Orbitron', sans-serif;
       font-size: 1.25rem;
     }
+
     .modal-visor-body {
       flex: 1;
       width: 100%;
@@ -398,6 +436,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .modal-visor-body iframe,
     .modal-visor-body img {
       width: 100%;
@@ -405,7 +444,9 @@
       border: none;
       object-fit: contain;
     }
+
     .submit-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
     #msgEnvioInline {
       font-size: 1.2rem;
       font-weight: 800;
@@ -415,18 +456,15 @@
   </style>
 </head>
 <body>
+
 <div class="main-wrapper">
-  <!-- ENCABEZADO CENTRAL CON ESPACIO PARA LOGO -->
+  <!-- ENCABEZADO CENTRAL -->
   <div class="header-box">
-    <div class="logo-container">
-      <!-- Sube tu imagen como logo.png en tu repositorio de GitHub o cambia el nombre aquí -->
-      <img src="logo.png" alt="Logo Benefactor X" onerror="this.style.display='none'">
-    </div>
     <h1>FORMULARIO ACTIVACION BENEFACTOR X</h1>
     <div class="header-date">Inicia Diciembre 7 de 2026</div>
   </div>
 
-  <!-- MENSAJE OBLIGATORIO DE CONFIDENCIALIDAD PERMANENTE -->
+  <!-- MENSAJE OBLIGATORIO DE CONFIDENCIALIDAD EN ESPAÑOL -->
   <div class="confidential-banner">
     🔒 Tus datos están protegidos bajo estrictos estándares de confidencialidad y cifrado interno. No compartimos tu información con terceros.
   </div>
@@ -450,44 +488,53 @@
 
   <!-- CONTENEDOR DE LAS 4 TARJETAS SECUENCIALES -->
   <form id="registroForm" class="hidden" onsubmit="return false;">
+
     <!-- TARJETA 1: DATOS BASICOS -->
     <div class="card wizard-card" id="card1">
       <div class="card-title">
         <span>TARJETA 1: DATOS BASICOS</span>
         <span class="step-badge">1 / 4</span>
       </div>
+
       <div id="avisoSoloLecturaT1" class="status-info hidden" style="margin-bottom: 18px;">
         🔒 Ya agotó las 2 ediciones permitidas para sus datos básicos. Puede avanzar hasta la Tarjeta 4 o subir nuevos vouchers en la Tarjeta 3.
       </div>
+
       <div class="form-group">
         <label for="nombreCompleto">NOMBRE COMPLETO *</label>
         <span class="hint">Se convertirá automáticamente a MAYÚSCULAS</span>
         <input type="text" id="nombreCompleto" required>
       </div>
+
       <div class="form-group">
         <label for="documentoIdentidad">DOCUMENTO DE IDENTIDAD *</label>
         <input type="text" id="documentoIdentidad" readonly>
       </div>
+
       <div class="form-group">
         <label for="usuarioTelegram">USUARIO TELEGRAM *</label>
         <span class="hint">Debe empezar por @ (Ej: @usuario)</span>
         <input type="text" id="usuarioTelegram" placeholder="@usuario" required>
       </div>
+
       <div class="form-group">
         <label for="numeroCelular">NUMERO CELULAR *</label>
         <span class="hint">Solo números, sin caracteres especiales (+ - * ())</span>
         <input type="text" id="numeroCelular" inputmode="numeric" required>
       </div>
+
       <div class="form-group">
         <label for="correo">CORREO *</label>
         <span class="hint">Se guardará en minúsculas</span>
         <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
         <div id="feedbackCorreo" class="inline-feedback"></div>
       </div>
+
       <div class="form-group">
         <label for="pasaporte">PASAPORTE *</label>
         <input type="text" id="pasaporte" required>
       </div>
+
       <div class="form-group">
         <label for="direccionBilletera">DIRECCION DE BILLETERA (WALLET TANGEM USDT RED TRC20) *</label>
         <div class="wallet-warning">
@@ -496,13 +543,16 @@
         <input type="text" id="direccionBilletera" maxlength="34" placeholder="T..." required>
         <div id="feedbackWallet" class="inline-feedback"></div>
       </div>
+
       <div class="form-group">
         <label for="lider">LIDER *</label>
         <select id="lider" required>
           <option value="">-- Seleccione un Líder --</option>
         </select>
       </div>
+
       <div id="feedbackTarjeta1" class="inline-feedback"></div>
+
       <div class="nav-buttons" style="justify-content: flex-end;">
         <button type="button" class="btn btn-pink" id="btnNext1">SIGUIENTE ➔</button>
       </div>
@@ -514,30 +564,38 @@
         <span>TARJETA 2: DATOS DE UBICACION</span>
         <span class="step-badge">2 / 4</span>
       </div>
+
       <div id="avisoSoloLecturaT2" class="status-info hidden" style="margin-bottom: 18px;">
         🔒 Los datos de ubicación ya alcanzaron el límite de 2 ediciones y están bloqueados. Avance a las siguientes tarjetas.
       </div>
+
       <div class="form-group">
         <label for="direccionResidencia">DIRECCION DE RESIDENCIA *</label>
         <input type="text" id="direccionResidencia" required>
       </div>
+
       <div class="form-group">
         <label for="codigoPostal">CODIGO POSTAL *</label>
         <input type="text" id="codigoPostal" required>
       </div>
+
       <div class="form-group">
         <label for="ciudad">CIUDAD *</label>
         <input type="text" id="ciudad" required>
       </div>
+
       <div class="form-group">
         <label for="departamento">DEPARTAMENTO *</label>
         <input type="text" id="departamento" required>
       </div>
+
       <div class="form-group">
         <label for="pais">PAIS *</label>
         <input type="text" id="pais" required>
       </div>
+
       <div id="feedbackTarjeta2" class="inline-feedback"></div>
+
       <div class="nav-buttons">
         <button type="button" class="btn btn-outline" id="btnPrev2">⬅ ANTERIOR</button>
         <button type="button" class="btn btn-pink" id="btnNext2">SIGUIENTE ➔</button>
@@ -550,6 +608,7 @@
         <span>TARJETA 3: PARTICIPACIONES</span>
         <span class="step-badge">3 / 4</span>
       </div>
+
       <div class="form-group">
         <label for="programaNombre">PROGRAMA</label>
         <div class="wallet-warning">
@@ -557,13 +616,17 @@
         </div>
         <input type="text" id="programaNombre" value="ACTIVACION" readonly>
       </div>
+
       <div id="bannerClienteExistenteAA" class="client-type-banner hidden"></div>
+
       <div class="form-group" id="grupoPreguntaParticipaciones">
         <label>¿Usted ya cuenta con alguna de estas participaciones del Benefactor X? (Marque solo 1)</label>
         <div class="radio-group" id="listaProgramasRadio"></div>
       </div>
+
       <div id="bloqueCargaVouchers" class="hidden">
         <div class="status-info" id="reglaValorTexto" style="margin-bottom: 18px;"></div>
+
         <div class="form-group">
           <label for="esCompartido">¿Es un voucher compartido?</label>
           <select id="esCompartido">
@@ -571,15 +634,17 @@
             <option value="SI">SI (COMPARTIDO)</option>
           </select>
         </div>
+
         <div class="form-group hidden" id="grupoNumCompartido">
           <label for="numPersonasCompartido">Número de personas con las que comparte el voucher *</label>
           <span class="hint">Solo se permitirá subir ese mismo voucher esa cantidad de veces (mínimo 2)</span>
           <input type="number" id="numPersonasCompartido" min="2" max="50" value="2">
         </div>
+
         <div class="form-group">
-          <label for="cantidadVouchers">¿Cuántos vouchers de ACTIVACION va a subir? (Opcional si ya está registrado, Máximo 5)</label>
+          <label for="cantidadVouchers">¿Cuántos vouchers de ACTIVACION va a subir? (Máximo 5)</label>
           <select id="cantidadVouchers">
-            <option value="0">0 Vouchers (No subir vouchers nuevos)</option>
+            <option value="0">-- Seleccione cantidad --</option>
             <option value="1">1 Voucher</option>
             <option value="2">2 Vouchers</option>
             <option value="3">3 Vouchers</option>
@@ -587,9 +652,12 @@
             <option value="5">5 Vouchers</option>
           </select>
         </div>
+
         <div id="contenedorVouchersDinamicos"></div>
       </div>
+
       <div id="feedbackTarjeta3" class="inline-feedback"></div>
+
       <div class="nav-buttons">
         <button type="button" class="btn btn-outline" id="btnPrev3">⬅ ANTERIOR</button>
         <button type="button" class="btn btn-pink" id="btnNext3">SIGUIENTE ➔</button>
@@ -602,9 +670,10 @@
         <span>TARJETA 4: CONFIRMACION Y REGISTROS</span>
         <span class="step-badge">4 / 4</span>
       </div>
+
       <div id="seccionHistorialVouchers" class="hidden" style="margin-bottom: 26px;">
         <h3 style="color: var(--neon-cyan); margin-bottom: 10px;">VOUCHERS REGISTRADOS EN EL SISTEMA</h3>
-        <span class="hint">Haga clic sobre la imagen del voucher para ampliarla aquí mismo.</span>
+        <span class="hint">Haga clic sobre la imagen del voucher para ampliarla aquí mismo sin salir de la consulta.</span>
         <div style="overflow-x: auto;">
           <table>
             <thead>
@@ -619,10 +688,13 @@
           </table>
         </div>
       </div>
+
       <div id="resumenNuevosVouchers" style="margin-bottom: 20px; color: var(--text-main);"></div>
       <div id="feedbackTarjeta4" class="inline-feedback"></div>
+
       <div class="nav-buttons">
         <button type="button" class="btn btn-outline" id="btnPrev4">⬅ ANTERIOR</button>
+        
         <div class="submit-row">
           <button type="button" class="btn btn-pink" id="btnEnviar">ENVIAR</button>
           <span id="msgEnvioInline"></span>
@@ -630,6 +702,7 @@
         </div>
       </div>
     </div>
+
   </form>
 </div>
 
@@ -638,7 +711,7 @@
   <div class="modal-box">
     <h3>CONFIRMAR ELIMINACIÓN</h3>
     <p style="margin-bottom: 24px; font-size: 1.2rem;">
-      ¿Está seguro de eliminar este voucher? Se borrará de inmediato el registro.
+      ¿Está seguro de eliminar este voucher? Se borrará de inmediato el registro en la hoja BASE y el archivo en Google Drive.
     </p>
     <div style="display: flex; justify-content: center; gap: 16px;">
       <button type="button" class="btn btn-outline" id="btnCancelarModal">CANCELAR</button>
@@ -659,13 +732,15 @@
 </div>
 
 <script>
-  // URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDhs2Fqm7eYxSPUORlxebgvvA4b8udFbYWo5xVwBHm6DYRoz00CRmh_9ArhRYMbiTvCg/exec';
+  // REEMPLAZA ESTA URL POR LA DE TU IMPLEMENTACION PUBLICADA DE GOOGLE APPS SCRIPT (/exec):
+  const WEB_APP_URL = 'https://script.google.com/macros/s/TU_ID_DE_IMPLEMENTACION/exec';
+
   const FECHA_MINIMA_PERMITIDA = '2026-12-07';
 
   let listasGlobales = { lideres: [], cuentas: [], programas: [], fechaMinimaIso: FECHA_MINIMA_PERMITIDA };
   let estadoUsuario = {
-    esActualizacion: false,
+    esActualizacion: false,       // true si ya existe en la hoja BASE
+    esDesdeRegistros: false,      // true si se encontró primero en la hoja REGISTROS
     fechaRegistroOriginal: '',
     vouchersGuardados: [],
     ediciones: 0,
@@ -676,45 +751,84 @@
   let voucherAEliminar = null;
 
   /**
-   * Puente API vía fetch() para GitHub Pages -> Google Apps Script (/exec)
+   * Puente híbrido para GitHub Pages (fetch sin preflight CORS) y Google Apps Script (google.script.run)
    */
-  async function llamarBackend(accion, datos = {}, intentos = 3, esperaMs = 1200) {
-    try {
-      const response = await fetch(SCRIPT_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify({ action: accion, ...datos })
-      });
+  async function ejecutarConReintento(fnNombre, args, onSuccess, onFailure, intentos = 3, esperaMs = 1200) {
+    // 1. Si corre dentro del iframe de Google Apps Script
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      const runner = google.script.run
+        .withSuccessHandler(onSuccess)
+        .withFailureHandler(function(err) {
+          const msg = (err && err.message) ? err.message : String(err);
+          const esValidacion = msg.includes('ya está registrado') ||
+                               msg.includes('ya se encuentra registrado') ||
+                               msg.includes('ya fue registrado') ||
+                               msg.includes('ya alcanzó el límite') ||
+                               msg.includes('ya agotó') ||
+                               msg.includes('Wallet Tangem') ||
+                               msg.includes('07/12/2026') ||
+                               msg.includes('correo electrónico') ||
+                               msg.includes('CLIENTE ACTUAL') ||
+                               msg.includes('CLIENTE NUEVO') ||
+                               msg.includes('subir al menos 1 voucher');
+          if (intentos > 1 && !esValidacion) {
+            setTimeout(() => {
+              ejecutarConReintento(fnNombre, args, onSuccess, onFailure, intentos - 1, esperaMs * 1.8);
+            }, esperaMs);
+          } else {
+            onFailure(err);
+          }
+        });
+      runner[fnNombre].apply(runner, args);
+      return;
+    }
 
-      if (!response.ok) {
-        throw new Error(`Error HTTP ${response.status} al conectar con el servidor.`);
-      }
+    // 2. Si corre desde GitHub Pages
+    if (!WEB_APP_URL || WEB_APP_URL.includes('TU_ID_DE_IMPLEMENTACION')) {
+      onFailure(new Error('Falta configurar la URL /exec de Google Apps Script en la constante WEB_APP_URL de index.html.'));
+      return;
+    }
 
-      const json = await response.json();
-      if (json && json.error) {
-        throw new Error(json.error);
+    let cuerpo = { accion: fnNombre };
+    if (fnNombre === 'consultarDocumento') {
+      cuerpo.documento = args[0];
+    } else if (fnNombre === 'guardarRegistro') {
+      cuerpo.payload = args[0];
+    } else if (fnNombre === 'eliminarVoucherRegistro') {
+      cuerpo.rowIndex = args[0];
+      cuerpo.fileId = args[1];
+      cuerpo.documentoEsperado = args[2];
+      cuerpo.numeroVoucherEsperado = args[3];
+    }
+
+    for (let intento = 1; intento <= intentos; intento++) {
+      try {
+        const resp = await fetch(WEB_APP_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(cuerpo)
+        });
+
+        if (!resp.ok) {
+          throw new Error('Error HTTP ' + resp.status);
+        }
+
+        const json = await resp.json();
+        if (!json.ok) {
+          onFailure(new Error(json.error || 'Error en el servidor de Google Apps Script'));
+          return;
+        }
+
+        onSuccess(json.data);
+        return;
+      } catch (err) {
+        if (intento === intentos) {
+          onFailure(new Error('No se pudo conectar con la base de datos. Verifique que la Web App esté publicada como "Cualquier persona" con doPost(e). Detalle: ' + err.message));
+          return;
+        }
+        await new Promise(r => setTimeout(r, esperaMs * intento));
       }
-      return json;
-    } catch (err) {
-      const msg = (err && err.message) ? err.message : String(err);
-      const esValidacion = msg.includes('ya está registrado') ||
-                           msg.includes('ya se encuentra registrado') ||
-                           msg.includes('ya fue registrado') ||
-                           msg.includes('ya alcanzó el límite') ||
-                           msg.includes('ya agotó') ||
-                           msg.includes('Wallet Tangem') ||
-                           msg.includes('07/12/2026') ||
-                           msg.includes('correo electrónico') ||
-                           msg.includes('CLIENTE ACTUAL') ||
-                           msg.includes('CLIENTE NUEVO') ||
-                           msg.includes('subir al menos 1 voucher');
-      if (intentos > 1 && !esValidacion) {
-        await new Promise(r => setTimeout(r, esperaMs));
-        return llamarBackend(accion, datos, intentos - 1, esperaMs * 1.8);
-      }
-      throw err;
     }
   }
 
@@ -823,7 +937,7 @@
     return res.valido;
   }
 
-  document.addEventListener('DOMContentLoaded', async function() {
+  document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('btnValidarDoc').addEventListener('click', onValidarDocumento);
     document.getElementById('btnNuevaConsulta').addEventListener('click', onNuevaConsulta);
     document.getElementById('docConsulta').addEventListener('input', function() {
@@ -835,6 +949,7 @@
         onValidarDocumento();
       }
     });
+
     document.getElementById('nombreCompleto').addEventListener('input', function() { this.value = this.value.toUpperCase(); });
     document.getElementById('usuarioTelegram').addEventListener('blur', function() {
       const val = this.value.trim();
@@ -874,15 +989,19 @@
     document.getElementById('btnCancelarModal').addEventListener('click', cerrarModal);
     document.getElementById('btnCerrarVisor').addEventListener('click', cerrarVisorInterno);
 
-    try {
-      const data = await llamarBackend('obtenerListasIniciales');
-      listasGlobales = data;
-      poblarSelect('lider', data.lideres || [], '-- Seleccione un Líder --');
-      construirOpcionesProgramas(data.programas || []);
-    } catch (err) {
-      console.error('Error cargando listas:', err);
-      construirOpcionesProgramas([]);
-    }
+    ejecutarConReintento(
+      'obtenerListasIniciales',
+      [],
+      function(data) {
+        listasGlobales = data;
+        poblarSelect('lider', data.lideres || [], '-- Seleccione un Líder --');
+        construirOpcionesProgramas(data.programas || []);
+      },
+      function(err) {
+        console.error('Error cargando listas:', err);
+        construirOpcionesProgramas([]);
+      }
+    );
   });
 
   function mostrarErrorTarjeta(idElemento, mensaje) {
@@ -908,9 +1027,27 @@
     });
   }
 
+  function seleccionarOpcionEnSelect(selectId, valorBuscado) {
+    const sel = document.getElementById(selectId);
+    if (!sel || !valorBuscado) return;
+    const target = String(valorBuscado).toUpperCase().trim();
+    for (let i = 0; i < sel.options.length; i++) {
+      if (String(sel.options[i].value).toUpperCase().trim() === target) {
+        sel.selectedIndex = i;
+        return;
+      }
+    }
+    const opt = document.createElement('option');
+    opt.value = valorBuscado;
+    opt.textContent = valorBuscado;
+    sel.appendChild(opt);
+    sel.value = valorBuscado;
+  }
+
   function construirOpcionesProgramas(programas) {
     const contenedor = document.getElementById('listaProgramasRadio');
     contenedor.innerHTML = '';
+
     const labelNo = document.createElement('label');
     labelNo.className = 'radio-option';
     labelNo.innerHTML = `<input type="radio" name="participacionPrevia" value="NO"> <span><strong>NO</strong> - No cuento con participaciones previas</span>`;
@@ -926,7 +1063,7 @@
     });
   }
 
-  async function onValidarDocumento() {
+  function onValidarDocumento() {
     const docInput = document.getElementById('docConsulta');
     const doc = String(docInput.value).trim();
     const msgBox = document.getElementById('mensajeConsulta');
@@ -942,91 +1079,140 @@
     btn.disabled = true;
     btn.textContent = 'VALIDANDO...';
     msgBox.className = 'status-msg status-info';
-    msgBox.textContent = 'Consultando documento en la hoja BASE...';
+    msgBox.textContent = 'Buscando primero en REGISTROS y luego en BASE...';
 
-    try {
-      const res = await llamarBackend('consultarDocumento', { documento: doc });
-      btn.disabled = false;
-      btn.textContent = 'VALIDAR DOCUMENTO';
-      document.getElementById('registroForm').classList.remove('hidden');
-      document.getElementById('documentoIdentidad').value = doc;
-      document.getElementById('msgEnvioInline').textContent = '';
+    ejecutarConReintento(
+      'consultarDocumento',
+      [doc],
+      function(res) {
+        btn.disabled = false;
+        btn.textContent = 'VALIDAR DOCUMENTO';
 
-      if (res && res.encontrado) {
-        estadoUsuario.esActualizacion = true;
-        estadoUsuario.fechaRegistroOriginal = res.datosBase.fechaRegistro || '';
-        estadoUsuario.vouchersGuardados = res.vouchers || [];
-        estadoUsuario.ediciones = res.ediciones || 0;
-        estadoUsuario.bloqueadoEdicion = Boolean(res.bloqueadoEdicion);
-        estadoUsuario.tipoCliente = res.tipoCliente || 'CLIENTE NUEVO';
+        document.getElementById('registroForm').classList.remove('hidden');
+        document.getElementById('documentoIdentidad').value = doc;
+        document.getElementById('msgEnvioInline').textContent = '';
 
-        if (estadoUsuario.bloqueadoEdicion) {
-          msgBox.className = 'status-msg status-info';
-          msgBox.textContent = `Registro encontrado con éxito (${estadoUsuario.tipoCliente} | Ediciones de datos básicos agotadas: 2/2).`;
-        } else {
+        if (res && res.encontradoEnRegistros && !res.encontrado) {
+          estadoUsuario = {
+            esActualizacion: false,
+            esDesdeRegistros: true,
+            fechaRegistroOriginal: '',
+            vouchersGuardados: [],
+            ediciones: 0,
+            bloqueadoEdicion: false,
+            tipoCliente: 'CLIENTE ACTUAL',
+            snapshotOriginal: null
+          };
+
+          aplicarBloqueoDatosBasicos(false);
+          limpiarCamposSinDocumento();
+
+          const d = res.datosRegistros || {};
+          document.getElementById('nombreCompleto').value = d.nombreCompleto || '';
+          document.getElementById('numeroCelular').value = d.celular || '';
+          document.getElementById('pasaporte').value = d.pasaporte || '';
+          document.getElementById('correo').value = d.correo || '';
+          document.getElementById('codigoPostal').value = d.codigoPostal || '';
+          document.getElementById('ciudad').value = d.ciudad || '';
+          document.getElementById('departamento').value = d.departamento || '';
+          document.getElementById('pais').value = d.pais || '';
+          seleccionarOpcionEnSelect('lider', d.lider || '');
+
           msgBox.className = 'status-msg status-success';
-          msgBox.textContent = `Registro encontrado con éxito (${estadoUsuario.tipoCliente} | Ediciones de datos usadas: ${estadoUsuario.ediciones} de 2).`;
+          msgBox.textContent = 'Registro encontrado en REGISTROS (CLIENTE ACTUAL). Puede editar los datos precargados, completar los campos faltantes y registrar su activación en BASE.';
+
+          actualizarUIValidacionCorreo();
+          actualizarUIValidacionWallet();
+          configurarTarjeta3ParaPerfilFijo();
+          document.getElementById('seccionHistorialVouchers').classList.add('hidden');
+
+        } else if (res && res.encontrado) {
+          estadoUsuario.esActualizacion = true;
+          estadoUsuario.esDesdeRegistros = Boolean(res.encontradoEnRegistros);
+          estadoUsuario.fechaRegistroOriginal = res.datosBase.fechaRegistro || '';
+          estadoUsuario.vouchersGuardados = res.vouchers || [];
+          estadoUsuario.ediciones = res.ediciones || 0;
+          estadoUsuario.bloqueadoEdicion = Boolean(res.bloqueadoEdicion);
+          estadoUsuario.tipoCliente = res.tipoCliente || 'CLIENTE NUEVO';
+
+          if (estadoUsuario.bloqueadoEdicion) {
+            msgBox.className = 'status-msg status-info';
+            msgBox.textContent = `Registro encontrado con éxito (${estadoUsuario.tipoCliente} | Ediciones de datos básicos agotadas: 2/2).`;
+          } else {
+            msgBox.className = 'status-msg status-success';
+            msgBox.textContent = `Registro encontrado con éxito (${estadoUsuario.tipoCliente} | Ediciones de datos usadas: ${estadoUsuario.ediciones} de 2).`;
+          }
+
+          document.getElementById('nombreCompleto').value = res.datosBase.nombreCompleto || '';
+          document.getElementById('usuarioTelegram').value = res.datosBase.telegram || '';
+          document.getElementById('numeroCelular').value = res.datosBase.celular || '';
+          document.getElementById('correo').value = res.datosBase.correo || '';
+          document.getElementById('pasaporte').value = res.datosBase.pasaporte || '';
+          document.getElementById('direccionBilletera').value = res.datosBase.billetera || '';
+          seleccionarOpcionEnSelect('lider', res.datosBase.lider || '');
+          document.getElementById('direccionResidencia').value = res.datosBase.direccion || '';
+          document.getElementById('codigoPostal').value = res.datosBase.codigoPostal || '';
+          document.getElementById('ciudad').value = res.datosBase.ciudad || '';
+          document.getElementById('departamento').value = res.datosBase.departamento || '';
+          document.getElementById('pais').value = res.datosBase.pais || '';
+
+          estadoUsuario.snapshotOriginal = capturarDatosFormularioActuales();
+
+          actualizarUIValidacionCorreo();
+          actualizarUIValidacionWallet();
+          aplicarBloqueoDatosBasicos(estadoUsuario.bloqueadoEdicion);
+          configurarTarjeta3ParaPerfilFijo();
+          renderizarTablaVouchersGuardados();
+
+        } else {
+          estadoUsuario = {
+            esActualizacion: false,
+            esDesdeRegistros: false,
+            fechaRegistroOriginal: '',
+            vouchersGuardados: [],
+            ediciones: 0,
+            bloqueadoEdicion: false,
+            tipoCliente: '',
+            snapshotOriginal: null
+          };
+
+          msgBox.className = 'status-msg status-info';
+          msgBox.textContent = 'Documento no registrado. Complete todas las tarjetas para su registro nuevo.';
+          aplicarBloqueoDatosBasicos(false);
+          limpiarCamposSinDocumento();
+          configurarTarjeta3ParaUsuarioNuevo();
+          document.getElementById('seccionHistorialVouchers').classList.add('hidden');
         }
 
-        document.getElementById('nombreCompleto').value = res.datosBase.nombreCompleto || '';
-        document.getElementById('usuarioTelegram').value = res.datosBase.telegram || '';
-        document.getElementById('numeroCelular').value = res.datosBase.celular || '';
-        document.getElementById('correo').value = res.datosBase.correo || '';
-        document.getElementById('pasaporte').value = res.datosBase.pasaporte || '';
-        document.getElementById('direccionBilletera').value = res.datosBase.billetera || '';
-        document.getElementById('lider').value = res.datosBase.lider || '';
-        document.getElementById('direccionResidencia').value = res.datosBase.direccion || '';
-        document.getElementById('codigoPostal').value = res.datosBase.codigoPostal || '';
-        document.getElementById('ciudad').value = res.datosBase.ciudad || '';
-        document.getElementById('departamento').value = res.datosBase.departamento || '';
-        document.getElementById('pais').value = res.datosBase.pais || '';
-
-        estadoUsuario.snapshotOriginal = capturarDatosFormularioActuales();
-        actualizarUIValidacionCorreo();
-        actualizarUIValidacionWallet();
-        aplicarBloqueoDatosBasicos(estadoUsuario.bloqueadoEdicion);
-        configurarTarjeta3ParaUsuarioExistente();
-        renderizarTablaVouchersGuardados();
-      } else {
-        estadoUsuario = {
-          esActualizacion: false,
-          fechaRegistroOriginal: '',
-          vouchersGuardados: [],
-          ediciones: 0,
-          bloqueadoEdicion: false,
-          tipoCliente: '',
-          snapshotOriginal: null
-        };
-        msgBox.className = 'status-msg status-info';
-        msgBox.textContent = 'Documento disponible para registro nuevo. Complete las 4 tarjetas.';
-        aplicarBloqueoDatosBasicos(false);
-        limpiarCamposSinDocumento();
-        configurarTarjeta3ParaUsuarioNuevo();
-        document.getElementById('seccionHistorialVouchers').classList.add('hidden');
+        irTarjeta(1);
+      },
+      function(err) {
+        btn.disabled = false;
+        btn.textContent = 'VALIDAR DOCUMENTO';
+        msgBox.className = 'status-msg status-error';
+        msgBox.textContent = 'Error al consultar: ' + (err.message || err);
       }
-      irTarjeta(1);
-    } catch (err) {
-      btn.disabled = false;
-      btn.textContent = 'VALIDAR DOCUMENTO';
-      msgBox.className = 'status-msg status-error';
-      msgBox.textContent = 'Error al consultar: ' + (err.message || err);
-    }
+    );
   }
 
-  function configurarTarjeta3ParaUsuarioExistente() {
+  function configurarTarjeta3ParaPerfilFijo() {
     document.getElementById('grupoPreguntaParticipaciones').classList.add('hidden');
     const bannerAA = document.getElementById('bannerClienteExistenteAA');
     bannerAA.classList.remove('hidden');
+
     const esActual = estadoUsuario.tipoCliente === 'CLIENTE ACTUAL';
-    bannerAA.innerHTML = `🔒 Perfil registrado en sistema: <strong>${estadoUsuario.tipoCliente}</strong> (No modificable).`;
+    bannerAA.innerHTML = `🔒 Perfil en sistema: <strong>${estadoUsuario.tipoCliente}</strong> (No modificable).`;
+
     const bloque = document.getElementById('bloqueCargaVouchers');
     const reglaTexto = document.getElementById('reglaValorTexto');
     bloque.classList.remove('hidden');
+
     if (esActual) {
-      reglaTexto.textContent = 'Si desea agregar más participaciones, suba el voucher de ACTIVACION (opcional). Como CLIENTE ACTUAL, el valor de cada voucher debe ser mínimo 60.000 (incluido) y en múltiplos de 60.000.';
+      reglaTexto.textContent = 'Por favor suba el voucher de la ACTIVACION. Como CLIENTE ACTUAL, el valor de cada voucher debe ser mínimo 60.000 (incluido) y en múltiplos de 60.000.';
     } else {
-      reglaTexto.textContent = 'Si desea agregar más participaciones, suba el voucher de ACTIVACION (opcional). Como CLIENTE NUEVO, el valor de cada voucher debe ser mínimo 200.000 (incluido).';
+      reglaTexto.textContent = 'Por favor suba el voucher de la ACTIVACION. Como CLIENTE NUEVO, el valor de cada voucher debe ser mínimo 200.000 (incluido).';
     }
+
     document.getElementById('cantidadVouchers').value = '0';
     document.getElementById('contenedorVouchersDinamicos').innerHTML = '';
   }
@@ -1040,7 +1226,7 @@
   }
 
   function esClienteActualActivo() {
-    if (estadoUsuario.esActualizacion) {
+    if (estadoUsuario.esActualizacion || estadoUsuario.esDesdeRegistros) {
       return estadoUsuario.tipoCliente === 'CLIENTE ACTUAL';
     }
     const opcionPart = document.querySelector('input[name="participacionPrevia"]:checked');
@@ -1057,6 +1243,7 @@
       const el = document.getElementById(id);
       if (el) el.disabled = bloquear;
     });
+
     document.getElementById('avisoSoloLecturaT1').classList.toggle('hidden', !bloquear);
     document.getElementById('avisoSoloLecturaT2').classList.toggle('hidden', !bloquear);
     document.getElementById('btnEnviar').disabled = false;
@@ -1070,6 +1257,7 @@
     document.getElementById('registroForm').classList.add('hidden');
     estadoUsuario = {
       esActualizacion: false,
+      esDesdeRegistros: false,
       fechaRegistroOriginal: '',
       vouchersGuardados: [],
       ediciones: 0,
@@ -1094,14 +1282,17 @@
       actualizarUIValidacionCorreo();
       actualizarUIValidacionWallet();
     }
+
     mostrarErrorTarjeta('feedbackTarjeta1', '');
     mostrarErrorTarjeta('feedbackTarjeta2', '');
     mostrarErrorTarjeta('feedbackTarjeta3', '');
     mostrarErrorTarjeta('feedbackTarjeta4', '');
-    if (!estadoUsuario.esActualizacion) {
+
+    if (!estadoUsuario.esActualizacion && !estadoUsuario.esDesdeRegistros) {
       document.querySelectorAll('input[name="participacionPrevia"]').forEach(r => r.checked = false);
       document.getElementById('bloqueCargaVouchers').classList.add('hidden');
     }
+
     document.getElementById('cantidadVouchers').value = '0';
     document.getElementById('contenedorVouchersDinamicos').innerHTML = '';
     document.getElementById('msgEnvioInline').textContent = '';
@@ -1116,11 +1307,13 @@
     const bloque = document.getElementById('bloqueCargaVouchers');
     const reglaTexto = document.getElementById('reglaValorTexto');
     bloque.classList.remove('hidden');
+
     if (tipo === 'SI') {
       reglaTexto.textContent = 'Por favor suba el voucher de la ACTIVACION (Quedará registrado como CLIENTE ACTUAL). El valor de cada voucher debe ser mínimo 60.000 (incluido) y en múltiplos de 60.000.';
     } else {
       reglaTexto.textContent = 'Por favor suba el voucher de la ACTIVACION (Quedará registrado como CLIENTE NUEVO). El valor de cada voucher debe ser mínimo 200.000 (incluido).';
     }
+
     renderizarCamposVouchers();
   }
 
@@ -1138,11 +1331,14 @@
     const cant = parseInt(document.getElementById('cantidadVouchers').value, 10) || 0;
     const contenedor = document.getElementById('contenedorVouchersDinamicos');
     contenedor.innerHTML = '';
+
     const esActual = esClienteActualActivo();
+
     let opcionesCuentas = '<option value="">-- Seleccione Cuenta --</option>';
     (listasGlobales.cuentas || []).forEach(c => {
       opcionesCuentas += `<option value="${c}">${c}</option>`;
     });
+
     for (let i = 1; i <= cant; i++) {
       const box = document.createElement('div');
       box.className = 'voucher-box';
@@ -1174,6 +1370,7 @@
         </div>
       `;
       contenedor.appendChild(box);
+
       document.getElementById(`archivoVoucher_${i}`).addEventListener('change', function() { validarArchivo(this, i); });
       const inputFecha = document.getElementById(`fechaVoucher_${i}`);
       inputFecha.addEventListener('blur', function() { validarFechaVoucher(this, i); });
@@ -1185,6 +1382,7 @@
           }
         }
       });
+
       document.getElementById(`valorVoucher_${i}`).addEventListener('input', function() {
         this.value = this.value.replace(/[^0-9]/g, '');
       });
@@ -1199,17 +1397,20 @@
       fb.textContent = '';
       return false;
     }
+
     const parts = val.split('-');
     const year = parseInt(parts[0], 10);
     if (parts.length !== 3 || isNaN(year) || year < 2000) {
       return false;
     }
+
     if (val < FECHA_MINIMA_PERMITIDA) {
       fb.className = 'inline-feedback feedback-invalid';
       fb.textContent = '❌ Fecha no permitida. La fecha del voucher de ACTIVACION debe ser desde el 07/12/2026 en adelante.';
       input.value = '';
       return false;
     }
+
     fb.className = 'inline-feedback feedback-valid';
     fb.textContent = `✅ Fecha válida (${formatearFechaDDMMAAAA(val)}).`;
     return true;
@@ -1225,6 +1426,7 @@
     }
     const maxBytes = 10 * 1024 * 1024;
     const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+
     if (!validTypes.includes(file.type)) {
       fb.className = 'inline-feedback feedback-invalid';
       fb.textContent = '❌ Formato no permitido. Solo se aceptan archivos JPG, PNG o PDF.';
@@ -1247,9 +1449,11 @@
       if (num === 3 && !validarTarjeta2()) return;
     }
     if (num === 4 && !validarTarjeta3()) return;
+
     if (num === 4) {
       actualizarResumenTarjeta4();
     }
+
     document.querySelectorAll('.wizard-card').forEach(c => c.classList.add('hidden'));
     document.getElementById('card' + num).classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1279,6 +1483,7 @@
       document.getElementById('numeroCelular').focus();
       return false;
     }
+
     const resCorreo = verificarCorreoElectronico(correo);
     actualizarUIValidacionCorreo();
     if (!resCorreo.valido) {
@@ -1286,6 +1491,7 @@
       document.getElementById('correo').focus();
       return false;
     }
+
     const resWallet = verificarWalletTRC20(billetera);
     actualizarUIValidacionWallet();
     if (!resWallet.valido) {
@@ -1293,6 +1499,7 @@
       document.getElementById('direccionBilletera').focus();
       return false;
     }
+
     return true;
   }
 
@@ -1320,10 +1527,12 @@
     }
 
     if (!estadoUsuario.esActualizacion) {
-      const opcionPart = document.querySelector('input[name="participacionPrevia"]:checked');
-      if (!opcionPart) {
-        mostrarErrorTarjeta('feedbackTarjeta3', '❌ Por favor responda si ya cuenta con alguna participación del Benefactor X.');
-        return false;
+      if (!estadoUsuario.esDesdeRegistros) {
+        const opcionPart = document.querySelector('input[name="participacionPrevia"]:checked');
+        if (!opcionPart) {
+          mostrarErrorTarjeta('feedbackTarjeta3', '❌ Por favor responda si ya cuenta con alguna participación del Benefactor X.');
+          return false;
+        }
       }
       if (cant < 1) {
         mostrarErrorTarjeta('feedbackTarjeta3', '❌ Por favor seleccione cuántos vouchers de ACTIVACION va a subir (1 a 5).');
@@ -1333,6 +1542,7 @@
 
     const esActual = esClienteActualActivo();
     const numerosIngresados = [];
+
     for (let i = 1; i <= cant; i++) {
       const fileInput = document.getElementById(`archivoVoucher_${i}`);
       const fechaInput = document.getElementById(`fechaVoucher_${i}`);
@@ -1354,6 +1564,7 @@
         mostrarErrorTarjeta('feedbackTarjeta3', `❌ Complete todos los campos del Voucher #${i}.`);
         return false;
       }
+
       if (numerosIngresados.includes(numV)) {
         mostrarErrorTarjeta('feedbackTarjeta3', `❌ El número de voucher "${numV}" está repetido en el Voucher #${i}. Cada voucher debe tener un número diferente.`);
         return false;
@@ -1372,6 +1583,7 @@
         }
       }
     }
+
     return true;
   }
 
@@ -1380,6 +1592,7 @@
     const modal = document.getElementById('modalVisorVoucher');
     const titulo = document.getElementById('tituloVisorVoucher');
     const cuerpo = document.getElementById('contenidoVisorVoucher');
+
     titulo.textContent = `COMPROBANTE VOUCHER #${numeroVoucher}`;
     cuerpo.innerHTML = `<iframe src="https://drive.google.com/file/d/${fileId}/preview" allow="autoplay"></iframe>`;
     modal.classList.remove('hidden');
@@ -1402,6 +1615,7 @@
     }
 
     seccion.classList.remove('hidden');
+
     estadoUsuario.vouchersGuardados.forEach((v, idx) => {
       const tr = document.createElement('tr');
       const previewHtml = v.fileId
@@ -1429,6 +1643,7 @@
           abrirVisorInterno(this.getAttribute('data-fileid'), this.getAttribute('data-num'));
         });
       }
+
       const btnDel = tr.querySelector('.btn-danger');
       if (btnDel) {
         btnDel.addEventListener('click', () => abrirModalEliminar(idx));
@@ -1464,7 +1679,7 @@
     document.getElementById('modalConfirmar').classList.add('hidden');
   }
 
-  async function ejecutarEliminacionVoucher() {
+  function ejecutarEliminacionVoucher() {
     if (voucherAEliminar === null) return;
     const item = estadoUsuario.vouchersGuardados[voucherAEliminar];
     const docActual = String(document.getElementById('documentoIdentidad').value).trim();
@@ -1472,23 +1687,22 @@
     btn.disabled = true;
     btn.textContent = 'ELIMINANDO...';
 
-    try {
-      await llamarBackend('eliminarVoucherRegistro', {
-        rowIndex: item.rowIndex,
-        fileId: item.fileId,
-        documentoEsperado: docActual,
-        numeroVoucherEsperado: item.numeroVoucher
-      });
-      btn.disabled = false;
-      btn.textContent = 'SÍ, ELIMINAR';
-      cerrarModal();
-      onValidarDocumento();
-    } catch (err) {
-      btn.disabled = false;
-      btn.textContent = 'SÍ, ELIMINAR';
-      mostrarErrorTarjeta('feedbackTarjeta4', '❌ ' + (err.message || err));
-      cerrarModal();
-    }
+    ejecutarConReintento(
+      'eliminarVoucherRegistro',
+      [item.rowIndex, item.fileId, docActual, item.numeroVoucher],
+      function() {
+        btn.disabled = false;
+        btn.textContent = 'SÍ, ELIMINAR';
+        cerrarModal();
+        onValidarDocumento();
+      },
+      function(err) {
+        btn.disabled = false;
+        btn.textContent = 'SÍ, ELIMINAR';
+        mostrarErrorTarjeta('feedbackTarjeta4', '❌ ' + (err.message || err));
+        cerrarModal();
+      }
+    );
   }
 
   function leerArchivoBase64(file) {
@@ -1518,7 +1732,7 @@
     const msgInline = document.getElementById('msgEnvioInline');
 
     if (!estadoUsuario.esActualizacion && cant === 0) {
-      mostrarErrorTarjeta('feedbackTarjeta4', '❌ Debe agregar al menos 1 voucher en la Tarjeta 3 para enviar un registro nuevo.');
+      mostrarErrorTarjeta('feedbackTarjeta4', '❌ Debe agregar al menos 1 voucher en la Tarjeta 3 para enviar su registro.');
       return;
     }
 
@@ -1537,6 +1751,7 @@
         const file = document.getElementById(`archivoVoucher_${i}`).files[0];
         const fileData = await leerArchivoBase64(file);
         const fechaRaw = document.getElementById(`fechaVoucher_${i}`).value;
+
         vouchersPayload.push({
           ...fileData,
           fechaVoucherIso: fechaRaw,
@@ -1548,7 +1763,7 @@
       }
 
       const opcionPart = document.querySelector('input[name="participacionPrevia"]:checked');
-      const tienePart = estadoUsuario.esActualizacion
+      const tienePart = (estadoUsuario.esActualizacion || estadoUsuario.esDesdeRegistros)
         ? (estadoUsuario.tipoCliente === 'CLIENTE ACTUAL' ? 'SI' : 'NO')
         : (opcionPart && opcionPart.value.startsWith('SI') ? 'SI' : 'NO');
 
@@ -1574,24 +1789,35 @@
         vouchers: vouchersPayload
       };
 
-      const res = await llamarBackend('guardarRegistro', { payload });
-      btnEnviar.disabled = false;
-
-      if (res && res.sinModificaciones) {
-        msgInline.textContent = 'REGISTRO SIN MODIFICACIONES';
-      } else {
-        msgInline.textContent = 'REGISTRO ENVIADO EXITOSAMENTE';
-        estadoUsuario.snapshotOriginal = capturarDatosFormularioActuales();
-        if (res && typeof res.ediciones === 'number') {
-          estadoUsuario.ediciones = res.ediciones;
-          estadoUsuario.bloqueadoEdicion = res.ediciones >= 2;
-          aplicarBloqueoDatosBasicos(estadoUsuario.bloqueadoEdicion);
+      ejecutarConReintento(
+        'guardarRegistro',
+        [payload],
+        function(res) {
+          btnEnviar.disabled = false;
+          if (res && res.sinModificaciones) {
+            msgInline.textContent = 'REGISTRO SIN MODIFICACIONES';
+          } else {
+            msgInline.textContent = 'REGISTRO ENVIADO EXITOSAMENTE';
+            estadoUsuario.esActualizacion = true;
+            estadoUsuario.snapshotOriginal = capturarDatosFormularioActuales();
+            if (res && typeof res.ediciones === 'number') {
+              estadoUsuario.ediciones = res.ediciones;
+              estadoUsuario.bloqueadoEdicion = res.ediciones >= 2;
+              aplicarBloqueoDatosBasicos(estadoUsuario.bloqueadoEdicion);
+            }
+          }
+        },
+        function(err) {
+          btnEnviar.disabled = false;
+          msgInline.textContent = '';
+          mostrarErrorTarjeta('feedbackTarjeta4', '❌ ' + (err.message || err));
         }
-      }
+      );
+
     } catch (e) {
       btnEnviar.disabled = false;
       msgInline.textContent = '';
-      mostrarErrorTarjeta('feedbackTarjeta4', '❌ ' + (e.message || e));
+      mostrarErrorTarjeta('feedbackTarjeta4', '❌ Error procesando archivos: ' + e.message);
     }
   }
 </script>
