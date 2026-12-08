@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>FORMULARIO ACTIVACION BENEFACTOR X</title>
-  <link href="https://script.google.com/macros/s/AKfycbwDhs2Fqm7eYxSPUORlxebgvvA4b8udFbYWo5xVwBHm6DYRoz00CRmh_9ArhRYMbiTvCg/exec">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #06070d;
@@ -732,15 +732,14 @@
 </div>
 
 <script>
-  // REEMPLAZA ESTA URL POR LA DE TU IMPLEMENTACION PUBLICADA DE GOOGLE APPS SCRIPT (/exec):
-  const WEB_APP_URL = 'https://script.google.com/macros/s/TU_ID_DE_IMPLEMENTACION/exec';
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwDhs2Fqm7eYxSPUORlxebgvvA4b8udFbYWo5xVwBHm6DYRoz00CRmh_9ArhRYMbiTvCg/exec';
 
   const FECHA_MINIMA_PERMITIDA = '2026-12-07';
 
   let listasGlobales = { lideres: [], cuentas: [], programas: [], fechaMinimaIso: FECHA_MINIMA_PERMITIDA };
   let estadoUsuario = {
-    esActualizacion: false,       // true si ya existe en la hoja BASE
-    esDesdeRegistros: false,      // true si se encontró primero en la hoja REGISTROS
+    esActualizacion: false,
+    esDesdeRegistros: false,
     fechaRegistroOriginal: '',
     vouchersGuardados: [],
     ediciones: 0,
@@ -754,7 +753,6 @@
    * Puente híbrido para GitHub Pages (fetch sin preflight CORS) y Google Apps Script (google.script.run)
    */
   async function ejecutarConReintento(fnNombre, args, onSuccess, onFailure, intentos = 3, esperaMs = 1200) {
-    // 1. Si corre dentro del iframe de Google Apps Script
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const runner = google.script.run
         .withSuccessHandler(onSuccess)
@@ -780,12 +778,6 @@
           }
         });
       runner[fnNombre].apply(runner, args);
-      return;
-    }
-
-    // 2. Si corre desde GitHub Pages
-    if (!WEB_APP_URL || WEB_APP_URL.includes('TU_ID_DE_IMPLEMENTACION')) {
-      onFailure(new Error('Falta configurar la URL /exec de Google Apps Script en la constante WEB_APP_URL de index.html.'));
       return;
     }
 
