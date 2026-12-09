@@ -749,9 +749,6 @@
   };
   let voucherAEliminar = null;
 
-  /**
-   * Puente híbrido para GitHub Pages (fetch sin preflight CORS) y Google Apps Script (google.script.run)
-   */
   async function ejecutarConReintento(fnNombre, args, onSuccess, onFailure, intentos = 3, esperaMs = 1200) {
     if (typeof google !== 'undefined' && google.script && google.script.run) {
       const runner = google.script.run
@@ -1327,14 +1324,18 @@
       .trim() === 'REGALO SENORA FATIMA';
   }
 
+  /**
+   * Cuando se elige REGALO SEÑORA FATIMA:
+   * - Permite subir el archivo del voucher (siempre visible).
+   * - Deja el Número de Voucher en 0 (readonly).
+   * - Deja el Valor del Voucher en 0 (readonly).
+   */
   function actualizarEstadoRegaloFatima(idx) {
     const cuenta = document.getElementById(`cuentaVoucher_${idx}`).value;
     const esRegalo = esCuentaRegaloFatima(cuenta);
 
-    const grupoArchivo = document.getElementById(`grupoArchivoVoucher_${idx}`);
-    const grupoNumero = document.getElementById(`grupoNumeroVoucher_${idx}`);
-    const inputArchivo = document.getElementById(`archivoVoucher_${idx}`);
     const inputNumero = document.getElementById(`numeroVoucher_${idx}`);
+    const hintNumero = document.getElementById(`hintNumeroVoucher_${idx}`);
     const inputValor = document.getElementById(`valorVoucher_${idx}`);
     const hintValor = document.getElementById(`hintValorVoucher_${idx}`);
     const bannerRegalo = document.getElementById(`bannerRegaloFatima_${idx}`);
@@ -1342,19 +1343,23 @@
     const esActual = esClienteActualActivo();
 
     if (esRegalo) {
-      grupoArchivo.classList.add('hidden');
-      grupoNumero.classList.add('hidden');
       bannerRegalo.classList.remove('hidden');
 
-      inputArchivo.value = '';
-      inputNumero.value = '';
+      inputNumero.value = '0';
+      inputNumero.readOnly = true;
+      hintNumero.textContent = 'Número de voucher automático en 0 por cuenta REGALO SEÑORA FATIMA.';
+
       inputValor.value = '0';
       inputValor.readOnly = true;
       hintValor.textContent = 'Valor automático en $0 por cuenta REGALO SEÑORA FATIMA.';
     } else {
-      grupoArchivo.classList.remove('hidden');
-      grupoNumero.classList.remove('hidden');
       bannerRegalo.classList.add('hidden');
+
+      if (inputNumero.readOnly) {
+        inputNumero.value = '';
+      }
+      inputNumero.readOnly = false;
+      hintNumero.textContent = 'Digite el número del comprobante.';
 
       if (inputValor.readOnly) {
         inputValor.value = '';
@@ -1386,7 +1391,7 @@
           <select id="cuentaVoucher_${i}">${opcionesCuentas}</select>
         </div>
         <div id="bannerRegaloFatima_${i}" class="status-info hidden" style="margin-bottom: 16px;">
-          🎁 Cuenta <strong>REGALO SEÑORA FATIMA</strong> seleccionada: No requiere subir comprobante ni número de voucher, y el valor queda en <strong>0</strong> automáticamente.
+          🎁 Cuenta <strong>REGALO SEÑORA FATIMA</strong> seleccionada: Suba el comprobante del voucher; el número de voucher y el valor quedan en <strong>0</strong> automáticamente.
         </div>
         <div class="form-group" id="grupoArchivoVoucher_${i}">
           <label>ARCHIVO DEL VOUCHER #${i} (JPG, PNG, PDF - Máx 10MB) *</label>
@@ -1401,6 +1406,7 @@
         </div>
         <div class="form-group" id="grupoNumeroVoucher_${i}">
           <label>NUMERO VOUCHER #${i} *</label>
+          <span class="hint" id="hintNumeroVoucher_${i}">Digite el número del comprobante.</span>
           <input type="text" id="numeroVoucher_${i}" placeholder="Número de comprobante">
         </div>
         <div class="form-group">
@@ -1590,11 +1596,17 @@
 
     for (let i = 1; i <= cant; i++) {
       const cuenta = document.getElementById(`cuentaVoucher_${i}`).value;
+      const fileInput = document.getElementById(`archivoVoucher_${i}`);
       const fechaInput = document.getElementById(`fechaVoucher_${i}`);
       const fecha = fechaInput.value;
 
       if (!cuenta) {
         mostrarErrorTarjeta('feedbackTarjeta3', `❌ Seleccione la cuenta destino del Voucher #${i}.`);
+        return false;
+      }
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        mostrarErrorTarjeta('feedbackTarjeta3', `❌ Debe adjuntar el archivo del Voucher #${i}.`);
         return false;
       }
 
@@ -1604,19 +1616,16 @@
         return false;
       }
 
+      // Si es REGALO SEÑORA FATIMA: requiere el archivo subido y fija número y valor en 0
       if (esCuentaRegaloFatima(cuenta)) {
+        document.getElementById(`numeroVoucher_${i}`).value = '0';
         document.getElementById(`valorVoucher_${i}`).value = '0';
         continue;
       }
 
-      const fileInput = document.getElementById(`archivoVoucher_${i}`);
       const numV = document.getElementById(`numeroVoucher_${i}`).value.trim();
       const valV = parseInt(document.getElementById(`valorVoucher_${i}`).value, 10);
 
-      if (!fileInput.files || fileInput.files.length === 0) {
-        mostrarErrorTarjeta('feedbackTarjeta3', `❌ Debe adjuntar el archivo del Voucher #${i}.`);
-        return false;
-      }
       if (!numV || isNaN(valV)) {
         mostrarErrorTarjeta('feedbackTarjeta3', `❌ Complete todos los campos del Voucher #${i}.`);
         return false;
@@ -1680,7 +1689,7 @@
              <iframe src="https://drive.google.com/file/d/${v.fileId}/preview" tabindex="-1"></iframe>
              <div class="preview-overlay-btn">🔍 AMPLIAR AQUÍ</div>
            </div>`
-        : '<span>Sin archivo (Regalo)</span>';
+        : '<span>Sin vista previa</span>';
 
       const botonEliminarHtml = estadoUsuario.bloqueadoEdicion
         ? '<span style="color:#ff66b2; font-size:0.95rem;">Ediciones agotadas</span>'
@@ -1807,32 +1816,18 @@
       for (let i = 1; i <= cant; i++) {
         const cuenta = document.getElementById(`cuentaVoucher_${i}`).value;
         const fechaRaw = document.getElementById(`fechaVoucher_${i}`).value;
+        const file = document.getElementById(`archivoVoucher_${i}`).files[0];
+        const fileData = await leerArchivoBase64(file);
         const esRegalo = esCuentaRegaloFatima(cuenta);
 
-        if (esRegalo) {
-          vouchersPayload.push({
-            archivoBase64: '',
-            archivoNombre: '',
-            archivoMime: '',
-            fechaVoucherIso: fechaRaw,
-            fechaVoucher: formatearFechaDDMMAAAA(fechaRaw),
-            numeroVoucher: 'REGALO SEÑORA FATIMA',
-            valorVoucher: '0',
-            cuenta: cuenta
-          });
-        } else {
-          const file = document.getElementById(`archivoVoucher_${i}`).files[0];
-          const fileData = await leerArchivoBase64(file);
-
-          vouchersPayload.push({
-            ...fileData,
-            fechaVoucherIso: fechaRaw,
-            fechaVoucher: formatearFechaDDMMAAAA(fechaRaw),
-            numeroVoucher: document.getElementById(`numeroVoucher_${i}`).value.trim(),
-            valorVoucher: document.getElementById(`valorVoucher_${i}`).value.trim(),
-            cuenta: cuenta
-          });
-        }
+        vouchersPayload.push({
+          ...fileData,
+          fechaVoucherIso: fechaRaw,
+          fechaVoucher: formatearFechaDDMMAAAA(fechaRaw),
+          numeroVoucher: esRegalo ? '0' : document.getElementById(`numeroVoucher_${i}`).value.trim(),
+          valorVoucher: esRegalo ? '0' : document.getElementById(`valorVoucher_${i}`).value.trim(),
+          cuenta: cuenta
+        });
       }
 
       const opcionPart = document.querySelector('input[name="participacionPrevia"]:checked');
