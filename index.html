@@ -464,7 +464,7 @@
     <div class="header-date">Inicia Diciembre 7 de 2026</div>
   </div>
 
-  <!-- MENSAJE OBLIGATORIO DE CONFIDENCIALIDAD EN ESPAÑOL -->
+  <!-- MENSAJE OBLIGATORIO DE CONFIDENCIALIDAD -->
   <div class="confidential-banner">
     🔒 Tus datos están protegidos bajo estrictos estándares de confidencialidad y cifrado interno. No compartimos tu información con terceros.
   </div>
@@ -570,23 +570,27 @@
       </div>
 
       <div class="form-group">
-        <label for="direccionResidencia">DIRECCION DE RESIDENCIA *</label>
-        <input type="text" id="direccionResidencia" required>
+        <label for="direccionResidencia">DIRECCION DE RESIDENCIA</label>
+        <span class="hint">Opcional</span>
+        <input type="text" id="direccionResidencia">
       </div>
 
       <div class="form-group">
-        <label for="codigoPostal">CODIGO POSTAL *</label>
-        <input type="text" id="codigoPostal" required>
+        <label for="codigoPostal">CODIGO POSTAL</label>
+        <span class="hint">Opcional</span>
+        <input type="text" id="codigoPostal">
       </div>
 
       <div class="form-group">
-        <label for="ciudad">CIUDAD *</label>
-        <input type="text" id="ciudad" required>
+        <label for="ciudad">CIUDAD</label>
+        <span class="hint">Opcional</span>
+        <input type="text" id="ciudad">
       </div>
 
       <div class="form-group">
-        <label for="departamento">DEPARTAMENTO *</label>
-        <input type="text" id="departamento" required>
+        <label for="departamento">DEPARTAMENTO</label>
+        <span class="hint">Opcional</span>
+        <input type="text" id="departamento">
       </div>
 
       <div class="form-group">
@@ -711,7 +715,7 @@
   <div class="modal-box">
     <h3>CONFIRMAR ELIMINACIÓN</h3>
     <p style="margin-bottom: 24px; font-size: 1.2rem;">
-      ¿Está seguro de eliminar este voucher? Se borrará de inmediato el registro en la hoja BASE y el archivo en Google Drive.
+      ¿Está seguro de eliminar este voucher? Se borrará el comprobante en Drive y se conservarán sus datos personales en la hoja BASE.
     </p>
     <div style="display: flex; justify-content: center; gap: 16px;">
       <button type="button" class="btn btn-outline" id="btnCancelarModal">CANCELAR</button>
@@ -1166,7 +1170,7 @@
           };
 
           msgBox.className = 'status-msg status-info';
-          msgBox.textContent = 'Documento no registrado. Complete todas las tarjetas para su registro nuevo.';
+          msgBox.textContent = 'Documento no registrado. Complete los campos obligatorios para su registro nuevo.';
           aplicarBloqueoDatosBasicos(false);
           limpiarCamposSinDocumento();
           configurarTarjeta3ParaUsuarioNuevo();
@@ -1324,12 +1328,6 @@
       .trim() === 'REGALO SENORA FATIMA';
   }
 
-  /**
-   * Cuando se elige REGALO SEÑORA FATIMA:
-   * - Permite subir el archivo del voucher (siempre visible).
-   * - Deja el Número de Voucher en 0 (readonly).
-   * - Deja el Valor del Voucher en 0 (readonly).
-   */
   function actualizarEstadoRegaloFatima(idx) {
     const cuenta = document.getElementById(`cuentaVoucher_${idx}`).value;
     const esRegalo = esCuentaRegaloFatima(cuenta);
@@ -1520,6 +1518,7 @@
     const billetera = document.getElementById('direccionBilletera').value.trim();
     const lider = document.getElementById('lider').value;
 
+    // Obligatorios Tarjeta 1: nombre, documento (readonly), usuario, celular, correo, pasaporte, billetera, lider
     if (!nombre || !telegram || !celular || !correo || !pasaporte || !billetera || !lider) {
       mostrarErrorTarjeta('feedbackTarjeta1', '❌ Por favor complete todos los campos obligatorios de la Tarjeta 1.');
       return false;
@@ -1556,14 +1555,12 @@
 
   function validarTarjeta2() {
     mostrarErrorTarjeta('feedbackTarjeta2', '');
-    const dir = document.getElementById('direccionResidencia').value.trim();
-    const cp = document.getElementById('codigoPostal').value.trim();
-    const ciudad = document.getElementById('ciudad').value.trim();
-    const depto = document.getElementById('departamento').value.trim();
     const pais = document.getElementById('pais').value.trim();
 
-    if (!dir || !cp || !ciudad || !depto || !pais) {
-      mostrarErrorTarjeta('feedbackTarjeta2', '❌ Por favor complete todos los campos de ubicación de la Tarjeta 2.');
+    // Obligatorio Tarjeta 2: únicamente PAIS
+    if (!pais) {
+      mostrarErrorTarjeta('feedbackTarjeta2', '❌ Por favor complete el campo obligatorio PAIS.');
+      document.getElementById('pais').focus();
       return false;
     }
     return true;
@@ -1616,7 +1613,6 @@
         return false;
       }
 
-      // Si es REGALO SEÑORA FATIMA: requiere el archivo subido y fija número y valor en 0
       if (esCuentaRegaloFatima(cuenta)) {
         document.getElementById(`numeroVoucher_${i}`).value = '0';
         document.getElementById(`valorVoucher_${i}`).value = '0';
