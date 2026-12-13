@@ -469,6 +469,21 @@
     🔒 Tus datos están protegidos bajo estrictos estándares de confidencialidad y cifrado interno. No compartimos tu información con terceros.
   </div>
 
+// formulario cerrado//
+  <!-- AVISO DE FORMULARIO CERRADO -->
+  <div class="card hidden" id="panelFormularioCerrado" style="text-align: center; border-color: var(--neon-pink);">
+    <div class="card-title" style="justify-content: center;">
+      <span>⛔ FORMULARIO CERRADO</span>
+    </div>
+    <p style="font-size: 1.35rem; color: var(--neon-yellow); font-weight: 700; margin-bottom: 12px;">
+      El plazo para registrar o actualizar datos finalizó el domingo 13 de diciembre de 2026 a las 2:00 PM.
+    </p>
+    <p style="font-size: 1.15rem; color: var(--text-main);">
+      YA NO SE ACEPTAN MAS REGISTROS, GRACIAS POR PARTICIPAR.
+    </p>
+  </div>
+
+
   <!-- PANEL SUPERIOR DE CONSULTA DE DOCUMENTO -->
   <div class="card" id="panelConsulta">
     <div class="card-title">
@@ -738,7 +753,22 @@
 <script>
   const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwDhs2Fqm7eYxSPUORlxebgvvA4b8udFbYWo5xVwBHm6DYRoz00CRmh_9ArhRYMbiTvCg/exec';
 
-  const FECHA_MINIMA_PERMITIDA = '2026-12-07';
+   const FECHA_MINIMA_PERMITIDA = '2026-12-07';
+  const FECHA_CIERRE_MS = new Date('2026-12-13T14:00:00-05:00').getTime();
+
+  function comprobarCierreFormulario() {
+    if (Date.now() >= FECHA_CIERRE_MS) {
+      const panelConsulta = document.getElementById('panelConsulta');
+      const registroForm = document.getElementById('registroForm');
+      const panelCerrado = document.getElementById('panelFormularioCerrado');
+      if (panelConsulta) panelConsulta.classList.add('hidden');
+      if (registroForm) registroForm.classList.add('hidden');
+      if (panelCerrado) panelCerrado.classList.remove('hidden');
+      return true;
+    }
+    return false;
+  }
+
 
   let listasGlobales = { lideres: [], cuentas: [], programas: [], fechaMinimaIso: FECHA_MINIMA_PERMITIDA };
   let estadoUsuario = {
@@ -931,6 +961,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', function() {
+    if (comprobarCierreFormulario()) return;
+    setInterval(comprobarCierreFormulario, 15000);
     document.getElementById('btnValidarDoc').addEventListener('click', onValidarDocumento);
     document.getElementById('btnNuevaConsulta').addEventListener('click', onNuevaConsulta);
     document.getElementById('docConsulta').addEventListener('input', function() {
