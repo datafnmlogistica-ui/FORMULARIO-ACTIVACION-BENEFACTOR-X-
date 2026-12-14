@@ -748,9 +748,16 @@
   const FECHA_MINIMA_PERMITIDA = '2026-12-07';
   const FECHA_CIERRE_MS = new Date('2026-12-13T17:00:00-05:00').getTime();
 
-  function comprobarCierreFormulario() {
-    return false;
+    function comprobarCierreFormulario() {
+    const panelConsulta = document.getElementById('panelConsulta');
+    const registroForm = document.getElementById('registroForm');
+    const panelCerrado = document.getElementById('panelFormularioCerrado');
+    if (panelConsulta) panelConsulta.classList.add('hidden');
+    if (registroForm) registroForm.classList.add('hidden');
+    if (panelCerrado) panelCerrado.classList.remove('hidden');
+    return true;
   }
+
 
   let listasGlobales = { lideres: [], cuentas: [], programas: [], fechaMinimaIso: FECHA_MINIMA_PERMITIDA };
   let estadoUsuario = {
